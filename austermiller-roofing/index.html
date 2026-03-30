@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Austermiller Roofing | Nashville's Trusted Roofing Contractor</title>
+    <meta name="description" content="Nashville's trusted roofing contractor. Roof replacement, storm damage repair, inspections, and gutters. Licensed, insured, and ready for same-day inspections after storm damage.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #c62828;
+            --primary-light: #e53935;
+            --primary-dark: #b71c1c;
+            --primary-bg: #fff5f5;
+            --accent: #f59e0b;
+            --accent-light: #fbbf24;
+            --accent-dark: #d97706;
+            --text: #0f172a;
+            --text-light: #475569;
+            --text-lighter: #94a3b8;
+            --white: #ffffff;
+            --gray-50: #f8fafc;
+            --gray-100: #f1f5f9;
+            --gray-200: #e2e8f0;
+            --radius: 16px;
+            --radius-sm: 10px;
+            --shadow: 0 1px 3px rgba(0,0,0,0.08), 0 4px 12px rgba(0,0,0,0.04);
+            --shadow-lg: 0 4px 6px rgba(0,0,0,0.05), 0 10px 40px rgba(0,0,0,0.08);
+            --shadow-xl: 0 8px 30px rgba(0,0,0,0.12);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif; color: var(--text); background: var(--white); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+        a { text-decoration: none; color: inherit; }
+
+        .storm-bar { background: var(--primary-dark); color: #fff; text-align: center; padding: 10px 24px; font-size: 0.9rem; font-weight: 600; }
+        .storm-bar a { color: #fff; border-bottom: 1px solid rgba(255,255,255,0.5); }
+
+        .header { position: fixed; top: 40px; left: 0; right: 0; z-index: 1000; padding: 16px 24px; transition: all 0.3s ease; }
+        .header.scrolled { top: 0; background: rgba(255,255,255,0.88); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); box-shadow: 0 1px 20px rgba(0,0,0,0.06); padding: 10px 24px; }
+        .header-inner { max-width: 1200px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; }
+        .logo { font-size: 1.25rem; font-weight: 800; color: var(--primary-dark); display: flex; align-items: center; gap: 10px; }
+        .logo-icon { width: 38px; height: 38px; background: linear-gradient(135deg, var(--primary), var(--primary-dark)); border-radius: 10px; display: flex; align-items: center; justify-content: center; }
+        .logo-icon svg { width: 22px; height: 22px; fill: white; }
+        .header-cta { display: flex; align-items: center; gap: 16px; }
+        .header-phone { font-weight: 700; color: var(--primary-dark); font-size: 0.95rem; }
+        .btn-primary { display: inline-flex; align-items: center; gap: 8px; padding: 12px 24px; background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: white; font-weight: 700; font-size: 0.95rem; border-radius: 50px; border: none; cursor: pointer; transition: all 0.25s ease; box-shadow: 0 4px 15px rgba(198,40,40,0.3); }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 25px rgba(198,40,40,0.4); }
+        .btn-secondary { display: inline-flex; align-items: center; gap: 8px; padding: 12px 24px; background: var(--white); color: var(--primary-dark); font-weight: 700; font-size: 0.95rem; border-radius: 50px; border: 2px solid var(--gray-200); cursor: pointer; transition: all 0.25s ease; }
+        .btn-secondary:hover { border-color: var(--primary); background: var(--primary-bg); transform: translateY(-2px); }
+
+        .hero { padding: 180px 24px 80px; background: linear-gradient(180deg, var(--primary-bg) 0%, var(--white) 100%); overflow: hidden; }
+        .hero-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 60px; align-items: center; }
+        .hero-badge { display: inline-flex; align-items: center; gap: 8px; padding: 6px 16px 6px 8px; background: var(--white); border-radius: 50px; font-size: 0.85rem; font-weight: 600; color: var(--primary-dark); box-shadow: var(--shadow); margin-bottom: 24px; }
+        .pulse-dot { width: 10px; height: 10px; background: #ef4444; border-radius: 50%; animation: pulse 2s ease-in-out infinite; }
+        @keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.6; transform: scale(0.85); } }
+        .hero-title { font-size: clamp(2.2rem, 4.5vw, 3.4rem); font-weight: 800; line-height: 1.1; color: var(--text); margin-bottom: 20px; }
+        .hero-title span { background: linear-gradient(135deg, var(--primary), var(--primary-dark)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .hero-subtitle { font-size: 1.15rem; color: var(--text-light); margin-bottom: 32px; line-height: 1.7; max-width: 520px; }
+        .hero-buttons { display: flex; gap: 12px; flex-wrap: wrap; }
+        .hero-visual { position: relative; }
+        .hero-trust-card { background: var(--white); border-radius: var(--radius); padding: 32px; box-shadow: var(--shadow-xl); position: relative; z-index: 2; }
+        .trust-card-header { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
+        .trust-card-stars { display: flex; gap: 2px; }
+        .trust-card-stars svg { width: 22px; height: 22px; fill: var(--accent); }
+        .trust-card-rating { font-size: 1.5rem; font-weight: 800; color: var(--text); }
+        .trust-card-label { font-size: 0.85rem; color: var(--text-lighter); font-weight: 500; }
+        .trust-card-quote { font-size: 1rem; color: var(--text-light); font-style: italic; line-height: 1.6; padding-left: 16px; border-left: 3px solid var(--primary-light); }
+        .trust-card-author { margin-top: 12px; font-size: 0.85rem; color: var(--text-lighter); font-weight: 600; }
+        .floating-card { position: absolute; background: var(--white); border-radius: var(--radius-sm); padding: 14px 18px; box-shadow: var(--shadow-lg); z-index: 3; animation: float 3s ease-in-out infinite; }
+        .floating-card-1 { top: -20px; right: -20px; animation-delay: 0s; }
+        .floating-card-2 { bottom: -15px; left: -20px; animation-delay: 1.5s; }
+        @keyframes float { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-8px); } }
+        .floating-stat { font-size: 1.4rem; font-weight: 800; color: var(--primary); }
+        .floating-label { font-size: 0.75rem; color: var(--text-lighter); font-weight: 600; }
+
+        .trust-badges { padding: 0 24px 60px; }
+        .trust-badges-inner { max-width: 800px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+        .trust-badge { text-align: center; padding: 24px 16px; background: var(--white); border-radius: var(--radius-sm); border: 1px solid var(--gray-200); transition: all 0.25s ease; }
+        .trust-badge:hover { border-color: var(--primary); box-shadow: var(--shadow); }
+        .trust-badge-stars { display: flex; justify-content: center; gap: 2px; margin-bottom: 8px; }
+        .trust-badge-stars svg { width: 16px; height: 16px; fill: var(--accent); }
+        .trust-badge-rating { font-size: 1.2rem; font-weight: 800; color: var(--text); }
+        .trust-badge-source { font-size: 0.8rem; color: var(--text-lighter); font-weight: 500; }
+
+        .guarantee-banner { padding: 0 24px 60px; }
+        .guarantee-inner { max-width: 1200px; margin: 0 auto; background: linear-gradient(135deg, var(--accent), var(--accent-dark)); border-radius: var(--radius); padding: 28px 36px; display: flex; align-items: center; gap: 16px; color: var(--white); }
+        .guarantee-icon { width: 48px; height: 48px; flex-shrink: 0; background: rgba(255,255,255,0.2); border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+        .guarantee-icon svg { width: 24px; height: 24px; fill: white; }
+        .guarantee-text h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 2px; }
+        .guarantee-text p { font-size: 0.9rem; opacity: 0.9; }
+
+        .about { padding: 80px 24px; }
+        .about-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+        .section-label { font-size: 0.85rem; font-weight: 700; color: var(--primary); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 12px; }
+        .section-title { font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 800; line-height: 1.15; margin-bottom: 16px; }
+        .section-desc { font-size: 1rem; color: var(--text-light); line-height: 1.7; }
+        .feature-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+        .feature-card { padding: 24px; background: var(--gray-50); border-radius: var(--radius-sm); border: 1px solid var(--gray-200); transition: all 0.25s ease; }
+        .feature-card:hover { border-color: var(--primary); background: var(--primary-bg); }
+        .feature-icon { width: 42px; height: 42px; background: linear-gradient(135deg, var(--primary), var(--primary-dark)); border-radius: 10px; display: flex; align-items: center; justify-content: center; margin-bottom: 12px; }
+        .feature-icon svg { width: 20px; height: 20px; fill: white; }
+        .feature-card h4 { font-size: 0.95rem; font-weight: 700; margin-bottom: 4px; }
+        .feature-card p { font-size: 0.82rem; color: var(--text-lighter); }
+
+        .services { padding: 80px 24px; background: var(--gray-50); }
+        .services-inner { max-width: 1200px; margin: 0 auto; }
+        .services-header { text-align: center; margin-bottom: 48px; }
+        .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+        .service-card { background: var(--white); border-radius: var(--radius); padding: 32px 28px; border: 1px solid var(--gray-200); transition: all 0.3s ease; position: relative; overflow: hidden; }
+        .service-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--primary), var(--primary-light)); transform: scaleX(0); transform-origin: left; transition: transform 0.3s ease; }
+        .service-card:hover { border-color: var(--primary); box-shadow: var(--shadow-lg); transform: translateY(-4px); }
+        .service-card:hover::before { transform: scaleX(1); }
+        .service-card-header { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+        .service-icon { width: 46px; height: 46px; background: var(--primary-bg); border-radius: 12px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+        .service-icon svg { width: 22px; height: 22px; fill: var(--primary); }
+        .service-card h3 { font-size: 1.05rem; font-weight: 700; }
+        .service-card p { font-size: 0.9rem; color: var(--text-light); line-height: 1.6; }
+
+        .proof-stats { padding: 60px 24px; }
+        .proof-inner { max-width: 900px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; text-align: center; }
+        .proof-stat h3 { font-size: clamp(2rem, 4vw, 2.8rem); font-weight: 800; background: linear-gradient(135deg, var(--primary), var(--primary-dark)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .proof-stat p { font-size: 0.9rem; color: var(--text-lighter); font-weight: 500; margin-top: 4px; }
+
+        .reviews { padding: 0 24px 80px; }
+        .reviews-inner { max-width: 1200px; margin: 0 auto; }
+        .reviews-header { text-align: center; margin-bottom: 40px; }
+        .reviews-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+        .review-card { background: var(--white); border-radius: var(--radius); padding: 28px; border: 1px solid var(--gray-200); transition: all 0.25s ease; }
+        .review-card:hover { box-shadow: var(--shadow); border-color: var(--primary); }
+        .review-stars { display: flex; gap: 2px; margin-bottom: 14px; }
+        .review-stars svg { width: 16px; height: 16px; fill: var(--accent); }
+        .review-text { font-size: 0.92rem; color: var(--text-light); line-height: 1.65; margin-bottom: 16px; }
+        .review-author { display: flex; align-items: center; gap: 10px; }
+        .review-avatar { width: 36px; height: 36px; background: linear-gradient(135deg, var(--primary-light), var(--primary)); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.8rem; font-weight: 700; color: white; flex-shrink: 0; }
+        .review-name { font-size: 0.85rem; font-weight: 700; }
+        .review-source { font-size: 0.75rem; color: var(--text-lighter); }
+
+        .location { padding: 80px 24px; background: linear-gradient(135deg, #1a0a0a 0%, #2d0f0f 100%); }
+        .location-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+        .location-content h2 { font-size: clamp(1.8rem, 3vw, 2.4rem); font-weight: 800; color: var(--white); line-height: 1.15; margin-bottom: 16px; }
+        .location-content p { color: rgba(255,255,255,0.8); font-size: 1rem; line-height: 1.7; margin-bottom: 8px; }
+        .location-details { margin-top: 24px; display: flex; flex-direction: column; gap: 12px; }
+        .location-detail { display: flex; align-items: center; gap: 12px; color: rgba(255,255,255,0.9); font-size: 0.95rem; }
+        .location-detail svg { width: 18px; height: 18px; fill: var(--accent-light); flex-shrink: 0; }
+        .cta-card { background: rgba(255,255,255,0.1); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.15); border-radius: var(--radius); padding: 40px; text-align: center; }
+        .cta-card h3 { font-size: 1.5rem; font-weight: 800; color: var(--white); margin-bottom: 12px; }
+        .cta-card p { color: rgba(255,255,255,0.8); margin-bottom: 28px; font-size: 0.95rem; }
+        .cta-card .btn-primary { background: linear-gradient(135deg, var(--accent), var(--accent-dark)); box-shadow: 0 4px 15px rgba(245,158,11,0.3); width: 100%; justify-content: center; padding: 16px 32px; font-size: 1.05rem; }
+        .cta-card .btn-primary:hover { box-shadow: 0 6px 25px rgba(245,158,11,0.4); }
+        .cta-phone { margin-top: 16px; font-size: 1.3rem; font-weight: 800; color: var(--white); }
+        .cta-phone a { color: var(--white); }
+
+        .footer { padding: 40px 24px; text-align: center; background: var(--gray-50); border-top: 1px solid var(--gray-200); }
+        .footer p { font-size: 0.85rem; color: var(--text-lighter); }
+        .footer-name { font-weight: 700; color: var(--text-light); }
+
+        .mobile-cta-bar { display: none; position: fixed; bottom: 0; left: 0; right: 0; padding: 12px 16px; background: rgba(255,255,255,0.95); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-top: 1px solid var(--gray-200); z-index: 999; gap: 10px; }
+        .mobile-cta-bar a { flex: 1; text-align: center; padding: 14px; border-radius: 50px; font-weight: 700; font-size: 0.95rem; }
+        .mobile-btn-call { background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: white; }
+        .mobile-btn-quote { background: var(--white); color: var(--primary-dark); border: 2px solid var(--gray-200); }
+
+        @media (max-width: 768px) {
+            .storm-bar { font-size: 0.8rem; padding: 8px 16px; }
+            .header { top: 36px; }
+            .hero { padding: 160px 20px 60px; }
+            .hero-inner, .about-inner, .location-inner { grid-template-columns: 1fr; gap: 40px; }
+            .header-phone { display: none; }
+            .trust-badges-inner { grid-template-columns: repeat(3, 1fr); gap: 12px; }
+            .trust-badge { padding: 16px 10px; }
+            .guarantee-inner { flex-direction: column; text-align: center; padding: 24px; }
+            .services-grid { grid-template-columns: 1fr; gap: 14px; }
+            .proof-inner { grid-template-columns: repeat(3, 1fr); gap: 16px; }
+            .reviews-grid { grid-template-columns: 1fr; gap: 14px; }
+            .floating-card-1 { top: -10px; right: -5px; }
+            .floating-card-2 { bottom: -10px; left: -5px; }
+            .mobile-cta-bar { display: flex; }
+            .footer { padding-bottom: 90px; }
+        }
+        @media (max-width: 480px) {
+            .hero-buttons { flex-direction: column; }
+            .hero-buttons a { width: 100%; justify-content: center; }
+            .feature-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="storm-bar">⚡ Storm damage? We respond fast. Same-day inspections available — <a href="tel:6155532041">Call 615-553-2041</a></div>
+
+    <header class="header" id="header">
+        <div class="header-inner">
+            <a href="#" class="logo">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+                </div>
+                Austermiller Roofing
+            </a>
+            <div class="header-cta">
+                <a href="tel:6155532041" class="header-phone">(615) 553-2041</a>
+                <a href="tel:6155532041" class="btn-primary">
+                    <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+                    Free Estimate
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-inner">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <div class="pulse-dot"></div>
+                    Storm response available 24/7
+                </div>
+                <h1 class="hero-title">Nashville Roofing You Can <span>Trust After a Storm</span></h1>
+                <p class="hero-subtitle">Austermiller Roofing delivers fast, reliable roofing services to Nashville homeowners. From full roof replacements to emergency storm repairs — licensed, insured, and ready when you need us most. No pressure, honest assessments, quality you can see.</p>
+                <div class="hero-buttons">
+                    <a href="tel:6155532041" class="btn-primary">
+                        <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+                        Get Free Estimate
+                    </a>
+                    <a href="#services" class="btn-secondary">Our Services</a>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="hero-trust-card">
+                    <div class="trust-card-header">
+                        <div class="trust-card-stars">
+                            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        </div>
+                        <div>
+                            <div class="trust-card-rating">5.0</div>
+                            <div class="trust-card-label">out of 5 stars</div>
+                        </div>
+                    </div>
+                    <p class="trust-card-quote">"Called at 7pm after a storm, got a callback that same night, and had an inspection the next morning. That kind of responsiveness is rare. The work was excellent too."</p>
+                    <p class="trust-card-author">— Mark D., Google Review</p>
+                </div>
+                <div class="floating-card floating-card-1">
+                    <div class="floating-stat">Same Day</div>
+                    <div class="floating-label">Storm Inspections</div>
+                </div>
+                <div class="floating-card floating-card-2">
+                    <div class="floating-stat">Licensed</div>
+                    <div class="floating-label">TN State Contractor</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="trust-badges">
+        <div class="trust-badges-inner">
+            <div class="trust-badge">
+                <div class="trust-badge-stars"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
+                <div class="trust-badge-rating">5.0 Stars</div>
+                <div class="trust-badge-source">Google Reviews</div>
+            </div>
+            <div class="trust-badge">
+                <div class="trust-badge-stars"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
+                <div class="trust-badge-rating">TN Licensed</div>
+                <div class="trust-badge-source">Bonded & Insured</div>
+            </div>
+            <div class="trust-badge">
+                <div class="trust-badge-stars"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
+                <div class="trust-badge-rating">Same-Day</div>
+                <div class="trust-badge-source">Storm Inspections</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="guarantee-banner">
+        <div class="guarantee-inner">
+            <div class="guarantee-icon"><svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg></div>
+            <div class="guarantee-text">
+                <h3>Licensed, Bonded & Fully Insured — Workmanship Warranty on Every Job</h3>
+                <p>All roofing work is backed by our workmanship warranty. We stand behind every shingle we install. If something isn't right, we fix it.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="about" id="about">
+        <div class="about-inner">
+            <div>
+                <div class="section-label">About Austermiller Roofing</div>
+                <h2 class="section-title">Fast Response, Honest Work, Quality That Lasts</h2>
+                <p class="section-desc">Austermiller Roofing has built a reputation in Nashville for doing roofing right — fast response after storms, honest assessments with no pressure, and quality installations that last for decades. Whether you need a full replacement or a targeted repair, our licensed crew handles every job with the same level of care and professionalism. We work with all major insurance carriers and will guide you through the claims process from start to finish.</p>
+            </div>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <div class="feature-icon"><svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/></svg></div>
+                    <h4>TN Licensed</h4>
+                    <p>State licensed, bonded & fully insured</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg></div>
+                    <h4>Same-Day Response</h4>
+                    <p>Storm inspections and tarping within hours</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><svg viewBox="0 0 24 24"><path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96z"/></svg></div>
+                    <h4>Insurance Experts</h4>
+                    <p>We work directly with all major carriers</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg></div>
+                    <h4>Workmanship Warranty</h4>
+                    <p>Every installation backed by written warranty</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="services" id="services">
+        <div class="services-inner">
+            <div class="services-header">
+                <div class="section-label">What We Do</div>
+                <h2 class="section-title">Complete Roofing Services for Nashville Homeowners</h2>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-card-header">
+                        <div class="service-icon"><svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg></div>
+                        <h3>Roof Replacement</h3>
+                    </div>
+                    <p>Full tear-off and replacement with premium architectural shingles. Proper ventilation, ice-and-water shield, and ridge cap — done right the first time.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-card-header">
+                        <div class="service-icon"><svg viewBox="0 0 24 24"><path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96z"/></svg></div>
+                        <h3>Storm Damage Repair</h3>
+                    </div>
+                    <p>Same-day assessment and emergency tarping. We document everything for your insurance claim and handle the repair from start to finish.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-card-header">
+                        <div class="service-icon"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm2.07-7.75l-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H8c0-2.21 1.79-4 4-4s4 1.79 4 4c0 .88-.36 1.68-.93 2.25z"/></svg></div>
+                        <h3>Roof Inspection</h3>
+                    </div>
+                    <p>Comprehensive inspection with a written report. Ideal before buying or selling a home, or after a major storm event. No surprise findings, no pressure.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-card-header">
+                        <div class="service-icon"><svg viewBox="0 0 24 24"><path d="M22 9V7h-2V5c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2v-2h2v-2h-2v-2h2v-2h-2V9h2z"/></svg></div>
+                        <h3>Roof Repairs</h3>
+                    </div>
+                    <p>Leaks, missing shingles, damaged flashing, and failing valleys — we diagnose the root cause and fix it correctly without overselling a full replacement.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-card-header">
+                        <div class="service-icon"><svg viewBox="0 0 24 24"><path d="M3 17l2 2 4-4-4-4-2 2 2 2-2 2zm16-8h-8v2h8v-2zm0 4h-8v2h8v-2z"/></svg></div>
+                        <h3>Gutter Installation</h3>
+                    </div>
+                    <p>Seamless gutters and downspouts properly sized and pitched to protect your fascia and foundation from water damage all year long.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-card-header">
+                        <div class="service-icon"><svg viewBox="0 0 24 24"><path d="M20 6h-2.18c.07-.44.18-.88.18-1.3C18 2.1 15.9 0 13.3 0c-1.5 0-2.8.77-3.6 1.95L9 3.5l-.7-1.55C7.5.77 6.2 0 4.7 0 2.1 0 0 2.1 0 4.7c0 .42.11.86.18 1.3H0v14h20V6z"/></svg></div>
+                        <h3>Insurance Claims Assistance</h3>
+                    </div>
+                    <p>We work directly with your adjuster, document all damage, and advocate for a fair settlement. Maximize your claim without the stress.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="proof-stats">
+        <div class="proof-inner">
+            <div class="proof-stat"><h3>500+</h3><p>Roofs Completed</p></div>
+            <div class="proof-stat"><h3>Same Day</h3><p>Storm Response</p></div>
+            <div class="proof-stat"><h3>5.0★</h3><p>Google Rating</p></div>
+        </div>
+    </section>
+
+    <section class="reviews" id="reviews">
+        <div class="reviews-inner">
+            <div class="reviews-header">
+                <div class="section-label">Customer Reviews</div>
+                <h2 class="section-title">What Nashville Homeowners Are Saying</h2>
+            </div>
+            <div class="reviews-grid">
+                <div class="review-card">
+                    <div class="review-stars"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
+                    <p class="review-text">"Called at 7pm after a storm, got a callback that same night, and had an inspection the next morning. That kind of responsiveness is rare. The work was excellent too."</p>
+                    <div class="review-author"><div class="review-avatar">MD</div><div><div class="review-name">Mark D.</div><div class="review-source">Google Review</div></div></div>
+                </div>
+                <div class="review-card">
+                    <div class="review-stars"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
+                    <p class="review-text">"They handled everything with my insurance company. I barely had to do anything — they documented the damage, met with the adjuster, and got us a full roof approved. Couldn't be happier."</p>
+                    <div class="review-author"><div class="review-avatar">LB</div><div><div class="review-name">Laura B.</div><div class="review-source">Google Review</div></div></div>
+                </div>
+                <div class="review-card">
+                    <div class="review-stars"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
+                    <p class="review-text">"Honest assessment — they told me I didn't need a full replacement when two other companies said I did. That honesty alone earned my business for life. Repaired the damage for a fraction of the cost."</p>
+                    <div class="review-author"><div class="review-avatar">TC</div><div><div class="review-name">Tom C.</div><div class="review-source">Google Review</div></div></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="location" id="contact">
+        <div class="location-inner">
+            <div class="location-content">
+                <h2>Serving Nashville & Middle Tennessee</h2>
+                <p>We respond to storm damage calls across Nashville, Brentwood, Franklin, Hendersonville, and all of Middle Tennessee. Available 24/7 for emergencies.</p>
+                <div class="location-details">
+                    <div class="location-detail"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>Nashville, Brentwood, Franklin, Hendersonville, Mt. Juliet</div>
+                    <div class="location-detail"><svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>(615) 553-2041</div>
+                    <div class="location-detail"><svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>office@austermillerroofing.com</div>
+                </div>
+            </div>
+            <div class="cta-card">
+                <h3>Get Your Free Roof Estimate</h3>
+                <p>Storm damage or just due for a checkup — we'll inspect your roof and give you an honest assessment, no pressure.</p>
+                <a href="tel:6155532041" class="btn-primary">
+                    <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+                    Call Now — We Respond Fast
+                </a>
+                <div class="cta-phone"><a href="tel:6155532041">(615) 553-2041</a></div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <p>© 2026 <span class="footer-name">Austermiller Roofing</span> · Nashville, TN · (615) 553-2041 · office@austermillerroofing.com</p>
+    </footer>
+
+    <div class="mobile-cta-bar">
+        <a href="tel:6155532041" class="mobile-btn-call">Call Now</a>
+        <a href="tel:6155532041" class="mobile-btn-quote">Free Estimate</a>
+    </div>
+
+    <script>
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('header');
+            if (window.scrollY > 20) { header.classList.add('scrolled'); }
+            else { header.classList.remove('scrolled'); }
+        });
+    </script>
+</body>
+</html>

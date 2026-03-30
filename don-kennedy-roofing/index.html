@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Don Kennedy Roofing | Nashville's Legacy Roofer Since 1978</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --primary: #1a4a7a;
+    --primary-light: #2563a8;
+    --primary-dark: #0d2137;
+    --primary-bg: #f0f5fc;
+    --accent: #c8951a;
+    --accent-light: #e8b84b;
+    --text: #1a1a2e;
+    --text-muted: #5a6a7a;
+    --white: #ffffff;
+    --shadow: 0 4px 24px rgba(26,74,122,0.12);
+    --shadow-lg: 0 8px 40px rgba(26,74,122,0.18);
+    --radius: 16px;
+    --radius-sm: 10px;
+  }
+
+  body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    color: var(--text);
+    background: var(--white);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ── Heritage Bar ── */
+  .heritage-bar {
+    background: linear-gradient(90deg, var(--primary-dark) 0%, var(--primary) 100%);
+    color: var(--accent-light);
+    text-align: center;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    padding: 10px 16px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1001;
+    border-bottom: 1px solid rgba(200,149,26,0.3);
+  }
+  .heritage-bar span { opacity: 0.7; margin: 0 8px; }
+
+  /* ── Header ── */
+  .header {
+    position: fixed;
+    top: 40px;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    padding: 16px 0;
+    transition: all 0.3s ease;
+  }
+  .header.scrolled {
+    top: 0;
+    background: rgba(255,255,255,0.95);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    box-shadow: var(--shadow);
+    padding: 12px 0;
+  }
+  .header-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .logo {
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--white);
+    text-decoration: none;
+    line-height: 1.2;
+    transition: color 0.3s;
+  }
+  .header.scrolled .logo { color: var(--primary); }
+  .logo-sub {
+    display: block;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    color: var(--accent-light);
+    text-transform: uppercase;
+  }
+  .header.scrolled .logo-sub { color: var(--accent); }
+  .header-cta {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .header-phone {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--white);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+  .header.scrolled .header-phone { color: var(--primary); }
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: linear-gradient(135deg, var(--accent) 0%, var(--accent-light) 100%);
+    color: var(--primary-dark);
+    font-size: 14px;
+    font-weight: 700;
+    padding: 10px 22px;
+    border-radius: 50px;
+    text-decoration: none;
+    box-shadow: 0 4px 16px rgba(200,149,26,0.4);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(200,149,26,0.5);
+  }
+  .btn-outline {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: transparent;
+    color: var(--white);
+    font-size: 14px;
+    font-weight: 700;
+    padding: 10px 22px;
+    border-radius: 50px;
+    text-decoration: none;
+    border: 2px solid rgba(255,255,255,0.5);
+    transition: all 0.2s;
+  }
+  .header.scrolled .btn-outline { color: var(--primary); border-color: var(--primary); }
+  .btn-outline:hover { background: rgba(255,255,255,0.15); }
+  .header.scrolled .btn-outline:hover { background: var(--primary-bg); }
+
+  /* ── Hero ── */
+  .hero {
+    min-height: 100vh;
+    background: linear-gradient(145deg, var(--primary-bg) 0%, #e8f0fa 40%, var(--white) 100%);
+    display: flex;
+    align-items: center;
+    padding-top: 120px;
+    padding-bottom: 60px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -20%;
+    right: -10%;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(26,74,122,0.06) 0%, transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+  .hero-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 64px;
+    align-items: center;
+  }
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(26,74,122,0.08);
+    border: 1px solid rgba(26,74,122,0.15);
+    color: var(--primary);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 6px 14px;
+    border-radius: 50px;
+    margin-bottom: 20px;
+  }
+  .pulse-dot {
+    width: 8px;
+    height: 8px;
+    background: var(--accent);
+    border-radius: 50%;
+    animation: pulse 2s ease-in-out infinite;
+    flex-shrink: 0;
+  }
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.4); opacity: 0.6; }
+  }
+  .hero h1 {
+    font-size: clamp(36px, 5vw, 58px);
+    font-weight: 800;
+    line-height: 1.1;
+    color: var(--text);
+    margin-bottom: 20px;
+    letter-spacing: -0.02em;
+  }
+  .hero h1 em {
+    font-style: normal;
+    color: var(--primary);
+  }
+  .hero-sub {
+    font-size: 18px;
+    color: var(--text-muted);
+    margin-bottom: 32px;
+    line-height: 1.7;
+    max-width: 480px;
+  }
+  .hero-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 40px;
+  }
+  .hero-actions .btn-primary {
+    font-size: 16px;
+    padding: 14px 28px;
+  }
+  .hero-actions .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--white);
+    color: var(--primary);
+    font-size: 16px;
+    font-weight: 700;
+    padding: 14px 28px;
+    border-radius: 50px;
+    text-decoration: none;
+    border: 2px solid rgba(26,74,122,0.2);
+    box-shadow: var(--shadow);
+    transition: all 0.2s;
+  }
+  .hero-actions .btn-secondary:hover {
+    border-color: var(--primary);
+    transform: translateY(-2px);
+  }
+  .hero-trust {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .trust-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-muted);
+  }
+  .trust-icon { font-size: 16px; }
+
+  /* ── Hero Visual ── */
+  .hero-visual {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 380px;
+  }
+  .hero-trust-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 28px;
+    box-shadow: var(--shadow-lg);
+    max-width: 320px;
+    width: 100%;
+    position: relative;
+    z-index: 2;
+    border: 1px solid rgba(26,74,122,0.08);
+  }
+  .trust-card-stars {
+    color: var(--accent);
+    font-size: 20px;
+    margin-bottom: 12px;
+    letter-spacing: 2px;
+  }
+  .trust-card-quote {
+    font-size: 15px;
+    color: var(--text);
+    line-height: 1.6;
+    margin-bottom: 16px;
+    font-weight: 500;
+  }
+  .trust-card-author {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .trust-card-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--white);
+    font-size: 14px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .trust-card-name {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .trust-card-location {
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+  .floating-card {
+    position: absolute;
+    background: var(--white);
+    border-radius: var(--radius-sm);
+    padding: 14px 18px;
+    box-shadow: var(--shadow-lg);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    white-space: nowrap;
+    z-index: 3;
+    border: 1px solid rgba(26,74,122,0.08);
+  }
+  .floating-card-1 {
+    top: 10px;
+    right: -20px;
+    animation: float1 4s ease-in-out infinite;
+  }
+  .floating-card-2 {
+    bottom: 20px;
+    left: -30px;
+    animation: float2 4.5s ease-in-out infinite;
+  }
+  @keyframes float1 {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-12px); }
+  }
+  @keyframes float2 {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(10px); }
+  }
+  .floating-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    background: linear-gradient(135deg, var(--primary-bg) 0%, rgba(26,74,122,0.15) 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+  .floating-text strong {
+    display: block;
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--text);
+  }
+  .floating-text span {
+    font-size: 11px;
+    color: var(--text-muted);
+    font-weight: 500;
+  }
+
+  /* ── Services ── */
+  .services {
+    padding: 80px 0;
+    background: var(--white);
+  }
+  .section-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+  .section-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--primary-bg);
+    color: var(--primary);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    border-radius: 50px;
+    margin-bottom: 12px;
+  }
+  .section-title {
+    font-size: clamp(28px, 4vw, 40px);
+    font-weight: 800;
+    color: var(--text);
+    margin-bottom: 12px;
+    letter-spacing: -0.02em;
+  }
+  .section-sub {
+    font-size: 17px;
+    color: var(--text-muted);
+    margin-bottom: 48px;
+    max-width: 560px;
+  }
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .service-card {
+    background: var(--white);
+    border: 1.5px solid rgba(26,74,122,0.1);
+    border-radius: var(--radius);
+    padding: 28px;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+  .service-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--primary) 0%, var(--accent) 100%);
+    transform: scaleX(0);
+    transition: transform 0.3s ease;
+  }
+  .service-card:hover {
+    border-color: transparent;
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-4px);
+  }
+  .service-card:hover::before { transform: scaleX(1); }
+  .service-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background: var(--primary-bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    margin-bottom: 14px;
+    transition: background 0.3s;
+  }
+  .service-card:hover .service-icon {
+    background: linear-gradient(135deg, var(--primary-bg) 0%, rgba(26,74,122,0.15) 100%);
+  }
+  .service-name {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 6px;
+  }
+  .service-desc {
+    font-size: 14px;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+
+  /* ── Stats ── */
+  .stats {
+    padding: 72px 0;
+    background: var(--primary-bg);
+  }
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+    text-align: center;
+  }
+  .stat-number {
+    font-size: clamp(40px, 5vw, 56px);
+    font-weight: 800;
+    background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+  .stat-label {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text-muted);
+  }
+
+  /* ── Reviews ── */
+  .reviews {
+    padding: 80px 0;
+    background: var(--white);
+  }
+  .reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .review-card {
+    background: var(--primary-bg);
+    border-radius: var(--radius);
+    padding: 28px;
+    border: 1.5px solid rgba(26,74,122,0.08);
+    transition: all 0.3s;
+  }
+  .review-card:hover {
+    box-shadow: var(--shadow);
+    transform: translateY(-2px);
+  }
+  .review-stars {
+    color: var(--accent);
+    font-size: 16px;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+  }
+  .review-text {
+    font-size: 15px;
+    color: var(--text);
+    line-height: 1.7;
+    margin-bottom: 16px;
+    font-style: italic;
+  }
+  .review-author {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .review-avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--white);
+    font-size: 15px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .review-name {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .review-location {
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+
+  /* ── Dark CTA / Location ── */
+  .location {
+    padding: 80px 0;
+    background: linear-gradient(135deg, #06111e 0%, #0d2137 50%, #1a3050 100%);
+    position: relative;
+    overflow: hidden;
+  }
+  .location::before {
+    content: '';
+    position: absolute;
+    top: -30%;
+    right: -10%;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(200,149,26,0.08) 0%, transparent 65%);
+    border-radius: 50%;
+  }
+  .location-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+    align-items: center;
+  }
+  .location h2 {
+    font-size: clamp(28px, 4vw, 40px);
+    font-weight: 800;
+    color: var(--white);
+    margin-bottom: 16px;
+    letter-spacing: -0.02em;
+  }
+  .location p {
+    font-size: 16px;
+    color: rgba(255,255,255,0.7);
+    margin-bottom: 32px;
+    line-height: 1.7;
+  }
+  .location-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .location-phone {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--white);
+    text-decoration: none;
+    font-size: 18px;
+    font-weight: 700;
+    transition: color 0.2s;
+  }
+  .location-phone:hover { color: var(--accent-light); }
+  .location-card {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: var(--radius);
+    padding: 32px;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+  .location-card h3 {
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--white);
+    margin-bottom: 20px;
+  }
+  .location-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .location-list li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: rgba(255,255,255,0.8);
+    font-size: 15px;
+    font-weight: 500;
+  }
+  .location-list li::before {
+    content: '✓';
+    width: 22px;
+    height: 22px;
+    background: rgba(200,149,26,0.25);
+    color: var(--accent-light);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+
+  /* ── Footer ── */
+  .footer {
+    background: var(--primary-dark);
+    padding: 40px 0 24px;
+    color: rgba(255,255,255,0.6);
+    text-align: center;
+  }
+  .footer-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+  .footer-logo {
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--white);
+    margin-bottom: 8px;
+  }
+  .footer-tagline {
+    font-size: 13px;
+    color: var(--accent-light);
+    font-weight: 600;
+    margin-bottom: 16px;
+    letter-spacing: 0.04em;
+  }
+  .footer-links {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+  }
+  .footer-links a {
+    color: rgba(255,255,255,0.6);
+    text-decoration: none;
+    font-size: 14px;
+    transition: color 0.2s;
+  }
+  .footer-links a:hover { color: var(--white); }
+  .footer-copy {
+    font-size: 13px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    padding-top: 20px;
+    margin-top: 8px;
+  }
+
+  /* ── Mobile CTA Bar ── */
+  .mobile-cta-bar {
+    display: none;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 999;
+    background: rgba(255,255,255,0.95);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-top: 1px solid rgba(26,74,122,0.12);
+    padding: 12px 20px;
+    gap: 10px;
+  }
+  .mobile-cta-bar a {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    font-size: 14px;
+    font-weight: 700;
+    padding: 12px;
+    border-radius: 10px;
+    text-decoration: none;
+    transition: all 0.2s;
+  }
+  .mobile-cta-call {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+    color: var(--white);
+    box-shadow: 0 4px 12px rgba(26,74,122,0.3);
+  }
+  .mobile-cta-quote {
+    background: linear-gradient(135deg, var(--accent) 0%, var(--accent-light) 100%);
+    color: var(--primary-dark);
+    box-shadow: 0 4px 12px rgba(200,149,26,0.3);
+  }
+
+  /* ── Responsive ── */
+  @media (max-width: 900px) {
+    .hero-inner { grid-template-columns: 1fr; gap: 40px; }
+    .hero-visual { display: none; }
+    .services-grid { grid-template-columns: repeat(2, 1fr); }
+    .stats-grid { grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .reviews-grid { grid-template-columns: 1fr; }
+    .location-inner { grid-template-columns: 1fr; gap: 32px; }
+    .mobile-cta-bar { display: flex; }
+    body { padding-bottom: 72px; }
+    .header-cta .btn-primary { display: none; }
+    .header-cta .btn-outline { display: none; }
+  }
+  @media (max-width: 600px) {
+    .services-grid { grid-template-columns: 1fr; }
+    .stats-grid { grid-template-columns: 1fr; }
+    .hero-actions { flex-direction: column; }
+    .hero-actions a { text-align: center; justify-content: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Heritage Bar -->
+<div class="heritage-bar">
+  Est. 1978 <span>|</span> Nashville's Legacy Roofer <span>|</span> Over 47 Years Serving Middle Tennessee
+</div>
+
+<!-- Header -->
+<header class="header" id="header">
+  <div class="header-inner">
+    <a href="tel:6158339393" class="logo">
+      Don Kennedy Roofing
+      <span class="logo-sub">Nashville's Legacy Roofer Since 1978</span>
+    </a>
+    <div class="header-cta">
+      <a href="tel:6158339393" class="header-phone">☎ (615) 833-9393</a>
+      <a href="tel:6158339393" class="btn-outline">Call Us</a>
+      <a href="tel:6158339393" class="btn-primary">Free Estimate</a>
+    </div>
+  </div>
+</header>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-text">
+      <div class="hero-badge">
+        <div class="pulse-dot"></div>
+        Est. 1978 — Nashville's Legacy Roofer
+      </div>
+      <h1>47 Years of<br>Roofing Nashville <em>Right</em></h1>
+      <p class="hero-sub">
+        Three generations. One promise. Don Kennedy Roofing has been the name Nashville homeowners trust when it matters most — done right the first time, every time.
+      </p>
+      <div class="hero-actions">
+        <a href="tel:6158339393" class="btn-primary">☎ Call (615) 833-9393</a>
+        <a href="tel:6292587357" class="btn-secondary">☎ (629) 258-7357</a>
+      </div>
+      <div class="hero-trust">
+        <div class="trust-item"><span class="trust-icon">★</span> 5.0 Google Rating</div>
+        <div class="trust-item"><span class="trust-icon">🏆</span> 5,000+ Roofs Installed</div>
+        <div class="trust-item"><span class="trust-icon">✓</span> Licensed & Insured TN</div>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="hero-trust-card">
+        <div class="trust-card-stars">★★★★★</div>
+        <p class="trust-card-quote">"Don Kennedy put on my grandfather's roof in 1989 and my roof in 2021. That's what you call a legacy. Top-notch crew, clean work, and stood behind every nail."</p>
+        <div class="trust-card-author">
+          <div class="trust-card-avatar">RD</div>
+          <div>
+            <div class="trust-card-name">Robert D.</div>
+            <div class="trust-card-location">Brentwood, TN</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="floating-card floating-card-1">
+        <div class="floating-icon">🏠</div>
+        <div class="floating-text">
+          <strong>47 Yrs In Business</strong>
+          <span>Since 1978</span>
+        </div>
+      </div>
+
+      <div class="floating-card floating-card-2">
+        <div class="floating-icon">🔨</div>
+        <div class="floating-text">
+          <strong>5,000+ Roofs Installed</strong>
+          <span>Across Middle Tennessee</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Services -->
+<section class="services">
+  <div class="section-inner">
+    <div class="section-label">🏠 Our Services</div>
+    <h2 class="section-title">Full-Service Roofing<br>Done the Right Way</h2>
+    <p class="section-sub">From complete roof replacements to precision repairs, every job carries the Don Kennedy name — and that means something.</p>
+
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon">🏠</div>
+        <div class="service-name">Roof Replacement</div>
+        <div class="service-desc">Full tear-off and replacement using premium shingles. We've done thousands — yours will be next, done right.</div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🔧</div>
+        <div class="service-name">Roof Repairs</div>
+        <div class="service-desc">Leaks, damaged flashing, missing shingles — we fix it right the first time. No band-aids, no shortcuts.</div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🔍</div>
+        <div class="service-name">Roof Inspections</div>
+        <div class="service-desc">Buying or selling a home? Our thorough inspections give you the full picture before you sign anything.</div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">⛈️</div>
+        <div class="service-name">Storm Damage Repair</div>
+        <div class="service-desc">Hail, wind, fallen trees — Nashville weather is tough on roofs. We respond fast and restore your protection.</div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🌊</div>
+        <div class="service-name">Gutter Installation</div>
+        <div class="service-desc">Seamless gutters that protect your foundation and fascia. Installed by the same team that handles your roof.</div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">📋</div>
+        <div class="service-name">Insurance Claims Help</div>
+        <div class="service-desc">Over 40 years working with Nashville adjusters. We know the process and guide you through start to finish.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Stats -->
+<section class="stats">
+  <div class="section-inner">
+    <div class="stats-grid">
+      <div class="stat-item">
+        <div class="stat-number">5,000+</div>
+        <div class="stat-label">Roofs Installed Since 1978</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">47 Yrs</div>
+        <div class="stat-label">Serving Nashville & Middle TN</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">5.0★</div>
+        <div class="stat-label">Average Google Rating</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Reviews -->
+<section class="reviews">
+  <div class="section-inner">
+    <div class="section-label">⭐ What Nashville Says</div>
+    <h2 class="section-title">47 Years of Happy Homeowners</h2>
+    <p class="section-sub">When a roofing company has been around since 1978, the reviews write themselves.</p>
+
+    <div class="reviews-grid">
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Don Kennedy replaced our roof after the 2021 storms. From the estimate to the final cleanup, everything was professional and exactly what they promised. The crew worked like they cared."</p>
+        <div class="review-author">
+          <div class="review-avatar">SH</div>
+          <div>
+            <div class="review-name">Sandra H.</div>
+            <div class="review-location">Franklin, TN</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"I called three roofers. Don Kennedy was the only one who showed up on time and gave me a written estimate same day. The job was flawless. Legacy company for a reason."</p>
+        <div class="review-author">
+          <div class="review-avatar">PW</div>
+          <div>
+            <div class="review-name">Paul W.</div>
+            <div class="review-location">Antioch, TN</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"My neighbor recommended them. Now I'm recommending them to everyone on my street. Honest pricing, experienced crew, beautiful final product. The only roofer I'll ever call."</p>
+        <div class="review-author">
+          <div class="review-avatar">CM</div>
+          <div>
+            <div class="review-name">Carol M.</div>
+            <div class="review-location">Bellevue, TN</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Location / CTA -->
+<section class="location">
+  <div class="location-inner">
+    <div>
+      <div class="section-label" style="background: rgba(200,149,26,0.15); color: var(--accent-light);">📍 Serving Nashville</div>
+      <h2>Ready to Protect<br>Your Home?</h2>
+      <p>From Brentwood to Madison, Bellevue to Antioch — Don Kennedy Roofing has been Nashville's trusted roofer for 47 years. Call for a free inspection and estimate.</p>
+      <div class="location-actions">
+        <a href="tel:6158339393" class="location-phone">☎ (615) 833-9393 — Main Line</a>
+        <a href="tel:6292587357" class="location-phone">☎ (629) 258-7357 — Second Line</a>
+        <a href="tel:6158339393" class="btn-primary" style="align-self: flex-start; margin-top: 8px; background: linear-gradient(135deg, var(--accent) 0%, var(--accent-light) 100%); color: var(--primary-dark);">
+          Get Your Free Estimate
+        </a>
+      </div>
+    </div>
+
+    <div class="location-card">
+      <h3>Why Nashville Chooses Us</h3>
+      <ul class="location-list">
+        <li>Family-owned and operated since 1978</li>
+        <li>Licensed & fully insured in Tennessee</li>
+        <li>5,000+ roofs completed across Middle TN</li>
+        <li>Free estimates — no pressure, no games</li>
+        <li>Insurance claim assistance included</li>
+        <li>Workmanship warranty on every job</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-logo">Don Kennedy Roofing</div>
+    <div class="footer-tagline">Nashville's Legacy Roofer — Est. 1978</div>
+    <div class="footer-links">
+      <a href="tel:6158339393">(615) 833-9393</a>
+      <a href="tel:6292587357">(629) 258-7357</a>
+      <a href="#">Roof Replacement</a>
+      <a href="#">Storm Repairs</a>
+      <a href="#">Free Estimate</a>
+    </div>
+    <div class="footer-copy">
+      © 2024 Don Kennedy Roofing. Serving Nashville & Middle Tennessee since 1978. Licensed & Insured.
+    </div>
+  </div>
+</footer>
+
+<!-- Mobile CTA Bar -->
+<div class="mobile-cta-bar">
+  <a href="tel:6158339393" class="mobile-cta-call">☎ (615) 833-9393</a>
+  <a href="tel:6158339393" class="mobile-cta-quote">Free Estimate</a>
+</div>
+
+<script>
+  const header = document.getElementById('header');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 20) {
+      header.classList.add('scrolled');
+    } else {
+      header.classList.remove('scrolled');
+    }
+  });
+</script>
+
+</body>
+</html>
